@@ -23,9 +23,11 @@ Accuracy on a held-out test set of 12,751 rows:
 
 The dataset looks synthetic:
 
+![Share of rows with each risk factor by class, and number of factors per row by class](data_check.png)
+
 - The two classes have exactly 35,000 rows each.
-- Every symptom, from chest pain to swelling, appears in about 21% of low-risk rows and 79% of high-risk rows.
-- Within each class, the risk factors are almost uncorrelated (at most 0.02). Real symptoms tend to occur together.
+- Every symptom, from chest pain to swelling, appears in about 21% of low-risk rows and 79% of high-risk rows. Every other risk factor sits near 31% and 69%.
+- Within each class, the risk factors are almost uncorrelated (at most 0.03). Real symptoms tend to occur together.
 
 These scores say little about real patients, and this model is not suitable for medical use.
 
@@ -36,9 +38,10 @@ The data also has 6,245 duplicate rows. They are removed before splitting, so th
 ```sh
 pip install -r requirements.txt
 python train_model.py
+python check_data.py
 ```
 
-This reads `heart_disease_risk_clean_dataset_.csv` and writes `metrics.json`.
+Both read `heart_disease_risk_clean_dataset_.csv`. The first writes `metrics.json`, the second `data_check.png`.
 
 Data source: [Heart Disease Risk Prediction Dataset](https://www.kaggle.com/datasets/mahatiratusher/heart-disease-risk-prediction-dataset) on Kaggle.
 
@@ -47,6 +50,7 @@ Data source: [Heart Disease Risk Prediction Dataset](https://www.kaggle.com/data
 | File | Contents |
 |---|---|
 | `train_model.py` | Counting rule, model comparison and evaluation |
+| `check_data.py` | Checks behind the "looks synthetic" finding |
 | `metrics.json` | Scores from the latest run |
 | `heart+disease_.ipynb` | Earlier exploration with Random Forest, SVM and XGBoost |
 | `Picture of heart  risk analysis.pbix` | Power BI report |
