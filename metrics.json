@@ -1,0 +1,22 @@
+{
+  "rows": 70000,
+  "duplicates_removed": 6245,
+  "test_rows": 12751,
+  "counting_rule": {
+    "factors": 16,
+    "at_least": 8,
+    "test_accuracy": 0.9827464512587248
+  },
+  "cv_accuracy": {
+    "Logistic Regression": 0.9908830602920513,
+    "Random Forest": 0.9909222951998171,
+    "Gradient Boosting": 0.9919222067809577
+  },
+  "best_model": "Gradient Boosting",
+  "test": {
+    "accuracy": 0.9927064543957337,
+    "precision": 0.9922246905744209,
+    "recall": 0.9930125456566619,
+    "roc_auc": 0.9997134655540321
+  }
+}
