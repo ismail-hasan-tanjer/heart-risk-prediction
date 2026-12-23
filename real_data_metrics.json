@@ -1,0 +1,47 @@
+{
+  "patients": {
+    "Cleveland": 303,
+    "Hungary": 294,
+    "Switzerland": 123,
+    "Long Beach VA": 200
+  },
+  "cross_validation": {
+    "Logistic Regression": {
+      "accuracy": 0.7970437158469946,
+      "recall": 0.7396296296296297,
+      "roc_auc": 0.8758665524290525
+    },
+    "Random Forest": {
+      "accuracy": 0.7762459016393443,
+      "recall": 0.7223015873015872,
+      "roc_auc": 0.8685929232804231
+    }
+  },
+  "model_for_other_hospitals": "Logistic Regression",
+  "other_hospitals": {
+    "Hungary": {
+      "patients": 294,
+      "disease_rate": 0.36054421768707484,
+      "roc_auc": 0.8781112003211562,
+      "accuracy": 0.8095238095238095,
+      "always_majority_accuracy": 0.6394557823129252,
+      "recall": 0.7830188679245284
+    },
+    "Switzerland": {
+      "patients": 123,
+      "disease_rate": 0.9349593495934959,
+      "roc_auc": 0.7521739130434782,
+      "accuracy": 0.7560975609756098,
+      "always_majority_accuracy": 0.9349593495934959,
+      "recall": 0.7739130434782608
+    },
+    "Long Beach VA": {
+      "patients": 200,
+      "disease_rate": 0.745,
+      "roc_auc": 0.7383866298197131,
+      "accuracy": 0.75,
+      "always_majority_accuracy": 0.745,
+      "recall": 0.8523489932885906
+    }
+  }
+}
