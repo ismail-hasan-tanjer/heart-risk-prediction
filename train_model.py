@@ -14,7 +14,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 SEED = 42
-DATA = "heart_disease_risk_clean_dataset_.csv"
+DATA = "data/heart_disease_risk.csv"
 TARGET = "Heart_Risk"
 
 

@@ -25,7 +25,7 @@ Accuracy on a held-out test set of 12,751 rows:
 
 The dataset looks synthetic:
 
-![Share of rows with each risk factor by class, and number of factors per row by class](data_check.png)
+![Share of rows with each risk factor by class, and number of factors per row by class](images/data_check.png)
 
 - The two classes have exactly 35,000 rows each.
 - Every symptom, from chest pain to swelling, appears in about 21% of low-risk rows and 79% of high-risk rows. Every other risk factor sits near 31% and 69%.
@@ -45,7 +45,7 @@ Inside the Cleveland hospital (303 patients, 5-fold cross-validation repeated 10
 | Switzerland | 123 | 93% | 0.752 | 75.6% | 93.5% |
 | Long Beach VA | 200 | 75% | 0.738 | 75.0% | 74.5% |
 
-![ROC curves in three hospitals for a model trained in Cleveland](real_data.png)
+![ROC curves in three hospitals for a model trained in Cleveland](images/real_data.png)
 
 The model carries over to Hungary but not well to the other two, where far more patients have the disease. Switzerland has only 8 patients without disease, so its ROC-AUC is very uncertain. `slope`, `ca` and `thal` are left out because they are mostly blank outside Cleveland.
 
@@ -63,7 +63,7 @@ python real_data.py
 python -m unittest
 ```
 
-The first two read `heart_disease_risk_clean_dataset_.csv` and write `metrics.json` and `data_check.png`. `real_data.py` downloads the UCI files and writes `real_data_metrics.json` and `real_data.png`.
+The first two read `data/heart_disease_risk.csv` and write `metrics.json` and `images/data_check.png`. `real_data.py` downloads the UCI files and writes `real_data_metrics.json` and `images/real_data.png`.
 
 Data source: [Heart Disease Risk Prediction Dataset](https://www.kaggle.com/datasets/mahatiratusher/heart-disease-risk-prediction-dataset) on Kaggle.
 
@@ -76,17 +76,23 @@ Data source: [Heart Disease Risk Prediction Dataset](https://www.kaggle.com/data
 | `real_data.py`, `real_data_metrics.json` | Real patients from four hospitals, and the scores |
 | `test_project.py` | Unit tests, run on every push |
 | `metrics.json` | Scores from the latest run |
-| `heart+disease_.ipynb` | Earlier exploration with Random Forest, SVM and XGBoost |
-| `Picture of heart  risk analysis.pbix` | Power BI report |
-| `documentation of this project-heart-disease--.docx` | Project report |
+| `notebooks/heart_disease_exploration.ipynb` | Earlier exploration with Random Forest, SVM and XGBoost |
+| `reports/Heart Risk Report.pbix` | Power BI report |
+| `reports/project_report.docx` | Project report |
+| `images/` | Charts, dashboard and workflow pictures |
+| `data/`, `archive/` | The Kaggle data, and the original download |
 
 ## Dashboard
 
 The dashboard shows the Kaggle data, so its patterns describe that synthetic-looking dataset, not real patients.
 
-![Power BI Dashboard](https://github.com/ismail-hasan-tanjer/heart-risk-prediction/blob/main/Picture%20of%20heart%20%20risk%20analysis_page-0001.jpg)
+![Power BI Dashboard](images/dashboard.jpg)
 
 ## Next steps
 
 - Find a larger clinical dataset: 920 patients from the 1980s are too few for firm conclusions.
 - Kafka streaming and a Databricks pipeline are planned. The notebook has a first Kafka producer and consumer, but they have not run against a broker.
+
+## License
+
+The code is under the [MIT License](LICENSE). The Kaggle and UCI data keep their own licenses.
