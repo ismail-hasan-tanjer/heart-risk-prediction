@@ -1,7 +1,7 @@
 """Check whether the heart risk data behaves like real patient data.
 
 Usage: python check_data.py
-Prints the checks and writes data_check.png.
+Prints the checks and writes images/data_check.png.
 """
 import matplotlib
 import numpy as np
@@ -10,7 +10,7 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-DATA = "heart_disease_risk_clean_dataset_.csv"
+DATA = "data/heart_disease_risk.csv"
 TARGET = "Heart_Risk"
 LOW, HIGH = "#64748b", "#c2410c"
 
@@ -59,7 +59,7 @@ def main():
     right.legend(frameon=False, loc="upper center", ncols=2)
     for ax in (left, right):
         ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig("data_check.png", dpi=150)
+    fig.savefig("images/data_check.png", dpi=150)
 
 
 if __name__ == "__main__":

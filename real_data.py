@@ -4,7 +4,7 @@ Two tests: cross-validation inside the Cleveland hospital, then a model trained 
 Cleveland and tested on the three other hospitals.
 
 Usage: python real_data.py
-Writes real_data_metrics.json and real_data.png.
+Writes real_data_metrics.json and images/real_data.png.
 """
 import json
 
@@ -95,7 +95,7 @@ def main():
            title="Trained in Cleveland, tested in other hospitals")
     ax.legend(frameon=False, loc="lower right")
     ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig("real_data.png", dpi=150)
+    fig.savefig("images/real_data.png", dpi=150)
 
     with open("real_data_metrics.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
